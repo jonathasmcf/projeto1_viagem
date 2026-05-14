@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Explore vilarejos europeus encantadores com a TripMe. Dicas, encontro de viajantes e conselhos personalizados para sua próxima aventura.">
+  <title>TripMe · Descubra Vilarejos Europeus</title>
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, 'Segoe UI', 'Inter', 'Poppins', sans-serif;
+      background-color: #fef9f0;
+      color: #1e2a2e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* ---------- TYPOGRAPHY & UTILITY ---------- */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.8rem;
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: #e67e22;
+      border-radius: 4px;
+    }
+
+    /* ---------- NAVEGAÇÃO (NAV) ---------- */
+    .main-nav {
+      background-color: #1e3a2f;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: #ffedd5;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.3px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .logo:hover {
+      color: #f39c12;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #fef9e6;
+      font-weight: 500;
+      padding: 0.4rem 0;
+      transition: all 0.25s ease-in-out;
+      border-bottom: 2px solid transparent;
+    }
+
+    /* HOVER obrigatório com transição e mudança de aparência */
+    .nav-links a:hover {
+      color: #f7b05e;
+      border-bottom-color: #f7b05e;
+      transform: translateY(-1px);
+    }
+
+    /* ---------- BANNER (com overlay e imagem de vilarejo europeu) ---------- */
+    .hero-banner {
+      position: relative;
+      background-image: url('https://images.pexels.com/photos/358500/pexels-photo-358500.jpeg?auto=compress&cs=tinysrgb&w=1600');
+      background-size: cover;
+      background-position: center 30%;
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .banner-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.5));
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      padding: 1.5rem;
+      color: white;
+      backdrop-filter: brightness(1);
+    }
+
+    .banner-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .banner-content p {
+      font-size: 1.3rem;
+      font-weight: 400;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* ---------- SEÇÕES GERAIS ---------- */
+    section {
+      padding: 4rem 0 3rem;
+      scroll-margin-top: 80px;
+    }
+
+    .section-bg-light {
+      background-color: #ffffff;
+    }
+
+    .section-bg-warm {
+      background-color: #fff9ef;
+    }
+
+    /* CARDS TripMe */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 1.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.25s ease, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #2c3e2f;
+    }
+
+    .card p {
+      color: #3a4a3e;
+    }
+
+    /* MeetUs estilo perfil */
+    .team-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      margin: 2rem 0 1rem;
+    }
+
+    .team-image {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .team-image img {
+      width: 100%;
+      border-radius: 2rem;
+      object-fit: cover;
+      height: 320px;
+      box-shadow: 0 12px 22px -10px rgba(0,0,0,0.2);
+    }
+
+    .team-text {
+      flex: 2;
+    }
+
+    .team-text p {
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-top: 1.2rem;
+    }
+
+    .feature-list li {
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .feature-list li::before {
+      content: "🌿";
+      font-size: 1.2rem;
+    }
+
+    /* Advice - lista de conselhos */
+    .advice-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      justify-content: space-between;
+      margin: 2rem 0 1.8rem;
+    }
+
+    .advice-card {
+      background: #fef3e2;
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      flex: 1 1 250px;
+      transition: all 0.2s;
+      border-left: 6px solid #e67e22;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .advice-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .advice-card p {
+      color: #2d3e2b;
+    }
+
+    /* BOTÕES DE VOLTA AO TOPO (todos os elementos de navegação com hover e transição) */
+    .back-top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: #e67e22;
+      color: white;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.85rem;
+      transition: all 0.25s ease-in-out;
+      margin-top: 1.2rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* REQUISITO: HOVER muda aparência original (fundo, escala, sombra) */
+    .back-top-link:hover {
+      background-color: #b85e1a;
+      transform: scale(1.02);
+      box-shadow: 0 6px 14px rgba(230, 126, 34, 0.4);
+    }
+
+    .section-footer-link {
+      text-align: right;
+      margin-top: 0.8rem;
+    }
+
+    /* RODAPÉ */
+    footer {
+      background-color: #1e2a24;
+      color: #e2e8d5;
+      padding: 2rem 0;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .footer-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .footer-top-link {
+      color: #f7b05e;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .footer-top-link:hover {
+      color: #ffcd94;
+      text-decoration: underline;
+    }
+
+    /* Responsividade ajustes */
+    @media (max-width: 780px) {
+      .banner-content h1 {
+        font-size: 2.2rem;
+      }
+      .banner-content p {
+        font-size: 1rem;
+      }
+      .nav-container {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .nav-links {
+        gap: 1.2rem;
+        justify-content: center;
+      }
+      h2 {
+        font-size: 1.8rem;
+      }
+      .team-wrap {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .advice-grid {
+        flex-direction: column;
+      }
+    }
+
+    /* Utilitário para centralizar botões */
+    .text-center {
+      text-align: center;
+    }
+    .mt-2 {
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- CABEÇALHO COM NAVEGAÇÃO PRINCIPAL -->
+<header>
+  <nav class="main-nav">
+    <div class="nav-container">
+      <a href="#home" class="logo" aria-label="TripMe Home">✈️ TripMe</a>
+      <ul class="nav-links">
+        <li><a href="#home">Início</a></li>
+        <li><a href="#tripme">TripMe</a></li>
+        <li><a href="#meetus">MeetUs</a></li>
+        <li><a href="#advice">Advice</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- CONTEÚDO PRINCIPAL (MAIN) -->
+<main>
+  <!-- BANNER COM IMAGEM DE VILAREJO EUROPEU + OVERLAY -->
+  <section id="home" class="hero-banner">
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+      <h1>Vilarejos que roubam o coração</h1>
+      <p>Entre ruas de pedra, campos floridos e histórias centenárias — viva a Europa autêntica.</p>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 1: TRIPME -->
+  <section id="tripme" class="section-bg-light">
+    <div class="container">
+      <h2>TripMe · Destinos de conto</h2>
+      <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">Experiências únicas nos vilarejos mais encantadores da Europa. Inspire-se para sua próxima jornada.</p>
+      
+      <div class="cards-grid">
+        <!-- Card 1 -->
+        <div class="card">
+          <img class="card-img" src="https://images.pexels.com/photos/326650/pexels-photo-326650.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Casas enxaimel em Colmar, França" loading="lazy">
+          <div class="card-content">
+            <h3>Colmar, França</h3>
+            <p>Veneza da Alsácia, canais floridos e arquitetura medieval. Caminhe pela "Pequena Veneza" e prove um vinho local.</p>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="card">
+          <img class="card-img" src="https://images.pexels.com/photos/3679621/pexels-photo-3679621.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hallstatt à beira do lago, Áustria" loading="lazy">
+          <div class="card-content">
+            <h3>Hallstatt, Áustria</h3>
+            <p>Montanhas e lago cristalino. Um dos vilarejos mais fotografados do mundo, perfeito para recarregar energias.</p>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="card">
+          <img class="card-img" src="https://images.pexels.com/photos/1675087/pexels-photo-1675087.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Bibury, Cotswolds, Inglaterra" loading="lazy">
+          <div class="card-content">
+            <h3>Bibury, Inglaterra</h3>
+            <p>Famoso por suas casas de pedra e ruas tranquilas. Explore a natureza e a tradição inglesa mais pura.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Botão de volta ao topo (dentro da seção TripMe) -->
+      <div class="section-footer-link">
+        <a href="#home" class="back-top-link" aria-label="Voltar ao topo da página">⬆ Voltar ao topo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 2: MEETUS (NosEncontre) -->
+  <section id="meetus" class="section-bg-warm">
+    <div class="container">
+      <h2>MeetUs · A alma por trás da viagem</h2>
+      <div class="team-wrap">
+        <div class="team-image">
+          <img src="https://images.pexels.com/photos/3184423/pexels-photo-3184423.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Equipe TripMe em vilarejo europeu" loading="lazy">
+        </div>
+        <div class="team-text">
+          <p>Somos viajantes, contadores de histórias e especialistas em roteiros fora do comum. A TripMe nasceu para conectar pessoas a vilarejos autênticos, longe das rotas massivas.</p>
+          <p>Com guias locais e parcerias sustentáveis, cada viagem é feita para você mergulhar na cultura, sabores e hospitalidade europeia.</p>
+          <ul class="feature-list">
+            <li><strong>+15 destinos exclusivos</strong> – vilarejos premiados</li>
+            <li><strong>Experiências imersivas</strong> – hospedagem em casas seculares</li>
+            <li><strong>Compromisso ecológico</strong> – turismo regenerativo</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Voltar ao topo também na MeetUs -->
+      <div class="section-footer-link">
+        <a href="#home" class="back-top-link" aria-label="Voltar ao topo">⬆ Voltar ao topo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 3: ADVICE (Conselhos para viajantes) -->
+  <section id="advice" class="section-bg-light">
+    <div class="container">
+      <h2>Advice · Sabedoria de estrada</h2>
+      <p style="margin-bottom: 1rem;">Dicas práticas que fazem toda a diferença na sua aventura por pequenas cidades europeias.</p>
+      
+      <div class="advice-grid">
+        <div class="advice-card">
+          <h3>🍂 Melhor época</h3>
+          <p>Primavera (abril-junho) e início do outono (setembro-outubro) trazem clima ameno, menos multidões e paisagens douradas.</p>
+        </div>
+        <div class="advice-card">
+          <h3>🚆 Mobilidade leve</h3>
+          <p>Use trens regionais e ônibus locais. Mochila pequena é essencial para ruas de paralelepípedo! Prefira transporte público.</p>
+        </div>
+        <div class="advice-card">
+          <h3>💶 Moeda e idioma</h3>
+          <p>Zona do Euro cobre muitos países. Leve um pouco de dinheiro trocado para feiras. Aprenda "olá" e "obrigado" no idioma local.</p>
+        </div>
+        <div class="advice-card">
+          <h3>📸 Respeito local</h3>
+          <p>Vilarejos são habitados. Evite drones sem autorização, respeite horários de silêncio e valorize o comércio familiar.</p>
+        </div>
+      </div>
+      
+      <div class="section-footer-link">
+        <a href="#home" class="back-top-link" aria-label="Voltar ao início">⬆ Voltar ao topo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- RODAPÉ COM NAVEGAÇÃO ADICIONAL PARA O TOPO (também cumpre requisito) -->
+<footer>
+  <div class="footer-content">
+    <p>© 2025 TripMe · Despertando o viajante que há em você</p>
+    <p>
+      <a href="#home" class="footer-top-link" aria-label="Retornar ao topo do site">↑ Navegar para o topo ↑</a>
+    </p>
+    <small>Imagens: Pexels (licença gratuita) — Vilarejos europeus sob a luz da autenticidade.</small>
+  </div>
+</footer>
+
+</body>
+</html>
